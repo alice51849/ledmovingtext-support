@@ -366,9 +366,10 @@ def check_translation_source(
                     f"({differences}/{len(comparable)} fields differ)",
                 )
         joined = " ".join(strings.values())
+        # en-US follows the current store description (one ready-made board, one saved board); other locales are not updated yet.
+        counts = () if locale == "en-US" else ("3", "5")
         for token in (
-            "3",
-            "5",
+            *counts,
             "MP4",
             "GIF",
             "Premium",
@@ -380,7 +381,7 @@ def check_translation_source(
             if token not in joined:
                 fail(errors, f"{locale}: required factual token {token!r} is missing")
         tier_copy = data["support"]["faqs"][7][1]
-        for token in ("3", "5", "MP4", "GIF", "Premium", "Aurora Pearl"):
+        for token in (*counts, "MP4", "GIF", "Premium", "Aurora Pearl"):
             if token not in tier_copy:
                 fail(
                     errors,
@@ -408,8 +409,8 @@ def check_translation_source(
         "microphone",
         "never recorded",
         "photospicker",
-        "3 saved boards",
-        "5 starter scenarios",
+        "one saved board of your own",
+        "one ready-made board",
         "aurora pearl",
         "vertical and bounce motion",
         "spacing and visual effects",
