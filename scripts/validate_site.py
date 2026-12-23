@@ -367,7 +367,7 @@ def check_translation_source(
                 )
         joined = " ".join(strings.values())
         # en-US follows the current store description (one ready-made board, one saved board); other locales are not updated yet.
-        counts = () if locale == "en-US" else ("3", "5")
+        counts = {"en-US": (), "ko": ("1개","59")}.get(locale, ("3","5"))
         for token in (
             *counts,
             "MP4",
